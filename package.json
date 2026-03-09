@@ -1,0 +1,70 @@
+{
+  "name": "@ephb/openclaw-keybase",
+  "version": "2026.2.23",
+  "description": "OpenClaw Keybase channel plugin - enables encrypted messaging via Keybase",
+  "type": "module",
+  "main": "./index.ts",
+  "exports": {
+    ".": {
+      "import": "./index.ts"
+    }
+  },
+  "files": [
+    "index.ts",
+    "src/**/*.ts",
+    "openclaw.plugin.json",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ephb/openclaw-keybase-plugin.git"
+  },
+  "homepage": "https://github.com/ephb/openclaw-keybase-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/ephb/openclaw-keybase-plugin/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "keybase",
+    "messaging",
+    "encrypted",
+    "chat",
+    "bot"
+  ],
+  "author": "ephb",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "@vrtx-labs/keybase-bot": "^4.1.0",
+    "zod": "^4.3.6"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.0.0"
+  },
+  "devDependencies": {
+    "openclaw": "^2026.2.23",
+    "typescript": "^5.8.2"
+  },
+  "openclaw": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "channel": {
+      "id": "keybase",
+      "label": "Keybase",
+      "selectionLabel": "Keybase (plugin)",
+      "docsPath": "https://github.com/ephb/openclaw-keybase-plugin#readme",
+      "docsLabel": "keybase",
+      "blurb": "encrypted messaging; install the plugin and keybase binary to enable.",
+      "order": 80,
+      "quickstartAllowFrom": true
+    },
+    "install": {
+      "npmSpec": "@ephb/openclaw-keybase",
+      "defaultChoice": "npm"
+    }
+  }
+}
